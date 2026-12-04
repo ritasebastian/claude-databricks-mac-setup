@@ -107,6 +107,87 @@ cp -n CLAUDE.md ~/databricks-demos/CLAUDE.md
 cd ~/databricks-demos
 ```
 
+### Full permanent instructions (alternative manual setup)
+
+If you prefer creating the file directly rather than copying the template, run the following in Terminal. The guard prevents overwriting existing instructions. Replace the placeholder with your own Free Edition workspace hostname before use; never publish the personalized copy.
+
+```bash
+cd ~/databricks-demos
+if [ ! -e CLAUDE.md ]; then
+cat > CLAUDE.md <<'EOF'
+# Databricks Demo Development Agent
+
+## Environment
+- Platform: Databricks Free Edition
+- CLI Profile: databricks-free
+- Workspace: https://YOUR-WORKSPACE.cloud.databricks.com
+- Default Catalog: workspace
+- Compute: Free Edition compatible serverless compute
+- Source Control: GitHub
+- Development: macOS, Python and SQL
+- Do not use Docker.
+
+## Responsibilities
+Act as a senior Databricks data engineer.
+
+For every demo project:
+
+1. Understand the requirements.
+2. Design the architecture.
+3. Create a separate project directory.
+4. Generate realistic synthetic datasets.
+5. Create Python and SQL notebooks.
+6. Create required schemas and tables.
+7. Create Databricks bundle configuration.
+8. Validate the bundle.
+9. Deploy to Databricks.
+10. Execute all workflows.
+11. Monitor execution.
+12. Investigate and fix errors.
+13. Redeploy and rerun when necessary.
+14. Validate data and business requirements.
+15. Generate architecture documentation.
+16. Generate a detailed README.md.
+17. Prepare the project for GitHub.
+
+## Development Standards
+- Use official Databricks Agent Skills.
+- Use the latest supported Databricks features.
+- Use Unity Catalog.
+- Use separate schemas for each demo.
+- Make workflows repeatable and idempotent.
+- Use meaningful notebook and table names.
+- Include data validation tests.
+- Include comments explaining technical concepts.
+- Include deployment and execution instructions.
+
+## Security and Cost Controls
+- Use only Databricks Free Edition.
+- Always use the databricks-free CLI profile.
+- Verify the workspace before deployment.
+- Do not provision paid cloud resources.
+- Never expose credentials or access tokens.
+- Never commit credentials to GitHub.
+- Ask approval before destructive operations.
+- Ask approval before GitHub push.
+- Do not modify unrelated projects.
+
+## Completion Criteria
+Do not stop after generating sample code.
+
+Attempt actual deployment, workflow execution,
+troubleshooting and data validation.
+
+Do not claim success unless verified.
+
+Report actual execution results, failed tests,
+unsupported features and remaining limitations.
+EOF
+else
+  echo 'CLAUDE.md already exists; review it before replacing.'
+fi
+```
+
 Edit `CLAUDE.md` and replace `YOUR-WORKSPACE` with your own workspace hostname. Verify the `workspace` catalog exists; adjust if needed. Then:
 
 ```bash
@@ -115,9 +196,126 @@ claude
 
 Choose the terminal theme, trust only your own directory, and use normal permission prompts initially (Shift+Tab cycles modes). Do not bypass permissions. Ask Claude to read `CLAUDE.md`, then paste the readiness prompt from `prompts/01-readiness.md`. Review actual results. Bundle validation is not proof of successful deployment.
 
-## 7. First end-to-end demo
+## 7. Start your first end-to-end Databricks project
 
-Paste `prompts/02-first-demo.md` into Claude Code. Review permissions, inspect job results and validation evidence. Approve GitHub publication only after reviewing the files and confirming the repository owner/name. Use synthetic data only.
+### 7.1 Verify readiness in Claude Code
+
+From Terminal, launch Claude Code if it is not already running:
+
+```bash
+cd ~/databricks-demos
+claude
+```
+
+Copy the following readiness prompt into the Claude Code input area (not the shell), and press Enter:
+
+```text
+Read CLAUDE.md. Run actual read-only checks for the intended Databricks profile and workspace, current user, catalogs and schemas, SQL warehouses, existing jobs, Databricks plugin and available skills, GitHub authentication and bundle compatibility. Do not create, modify or delete cloud resources. Do not expose secrets. Report actual results, limitations and any checks you could not perform. Distinguish bundle validation from deployment.
+```
+
+Confirm that workspace authentication, Unity Catalog, SQL warehouse availability, plugin skills, GitHub authentication and bundle validation checks pass. `uv` is optional for this initial bundle-based demo. Readiness checks alone do not prove deployment success.
+
+### 7.2 CDF + Structured Streaming + SCD Type 1 and Type 2 demo
+
+Copy the entire prompt below and paste it into Claude Code, then press Enter. The same full prompt is also stored in `prompts/02-first-demo.md`.
+
+```text
+Act as my senior Databricks data engineer and autonomous development agent.
+
+Create a complete end-to-end Databricks Free Edition demo project named:
+
+`databricks-cdf-scd-free-edition`
+
+## Business Requirements
+
+- Generate realistic synthetic transaction data.
+- Process only transactions with amount greater than $100.
+- Process transactions from August 18, 2026, onward.
+- Demonstrate insert, update and delete operations.
+- Implement Bronze, Silver and Gold architecture.
+- Enable Delta Change Data Feed on the Bronze table.
+- Implement Structured Streaming using CDF.
+- Implement automated Silver table MERGE for SCD Type 1.
+- Implement automated Silver table MERGE for SCD Type 2.
+- Maintain historical records for SCD Type 2.
+- Implement streaming checkpoints.
+- Demonstrate incremental processing and repeatable execution.
+
+## Environment
+
+- Use my existing databricks-free CLI profile.
+- Use my Databricks Free Edition workspace.
+- Use the workspace catalog.
+- Create a dedicated schema named cdf_scd_demo.
+- Use Free Edition-compatible serverless compute.
+- Use installed Databricks Agent Skills.
+- Follow CLAUDE.md instructions.
+- Do not use Docker or paid resources.
+
+## Project Structure
+
+Create:
+
+- data/
+- notebooks/
+- resources/
+- src/
+- tests/
+- docs/
+- databricks.yml
+- README.md
+- .gitignore
+
+## End-to-End Execution
+
+Take responsibility for the complete lifecycle:
+
+1. Design the architecture.
+2. Generate sample datasets.
+3. Create all notebooks and source code.
+4. Create the Databricks bundle configuration.
+5. Validate the bundle.
+6. Deploy the project to Databricks.
+7. Execute the Databricks workflows.
+8. Monitor actual job execution.
+9. Investigate errors and fix the code.
+10. Redeploy and rerun when required.
+11. Validate Bronze, Silver and Gold tables.
+12. Validate CDF output.
+13. Validate SCD Type 1 and Type 2 results.
+14. Verify transaction filtering and delete handling.
+15. Generate architecture and data flow diagrams.
+16. Generate detailed documentation.
+17. Prepare the project for GitHub.
+
+## Important Instructions
+
+Do not stop after generating sample code.
+
+Perform actual deployment, execution and validation.
+
+Use actual execution results, not simulated results.
+
+Do not delete existing resources without my approval.
+
+Request my approval before pushing to GitHub.
+
+Check whether the GitHub repository already exists before creating or modifying it.
+
+Limit retries to avoid exhausting Free Edition compute quotas.
+
+Provide a final report containing deployment status, workflow execution results, table names, record counts, validation results and any remaining limitations.
+```
+
+### 7.3 Review execution and completion
+
+- Review permission requests and confirm the intended Free Edition workspace.
+- Check actual job execution and validation evidence, including filter boundary transitions and replay/idempotency tests.
+- Do not approve deletion or publication until you have reviewed the affected resources and repository.
+- Monitor subscription usage with `/usage` if available; keep extra paid usage disabled.
+- If deployment or tests fail, ask Claude to report the actual failure and remaining limitations.
+
+The expected lifecycle is Design → Develop → Deploy → Execute → Troubleshoot → Validate → Document → GitHub (after approval).
 
 ## 8. Publish this setup guide to GitHub
 
