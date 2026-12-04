@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.databrickscfg*
+.databricks/
+.claude/settings.local.json
+*.pem
+*.key
+.venv/
+__pycache__/
